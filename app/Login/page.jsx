@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import fa from "../locals/fa";
 
-// تنظیم پیام‌های پیش‌فرض Yup به فارسی (در صورت عدم تعریف سفارشی)
 yup.setLocale({
   mixed: {
     required: fa.requiredEmail,

@@ -4,7 +4,6 @@ import type { NextRequest } from "next/server";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Allow the login page and public assets without auth
   if (
     pathname.startsWith("/Login") ||
     pathname.startsWith("/api") ||
@@ -18,7 +17,6 @@ export function middleware(request: NextRequest) {
 
   if (!auth) {
     const loginUrl = new URL("/Login", request.url);
-    // Optionally keep where the user wanted to go
     loginUrl.searchParams.set("redirect", pathname);
     return NextResponse.redirect(loginUrl);
   }
